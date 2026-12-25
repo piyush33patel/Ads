@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- Keep Spring Boot's default console appender, colour/encoder conventions and the
+       logging.pattern.level / logging.level.* properties from application.properties. -->
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <!-- Defence-in-depth: throttle runaway repetition of the same WARN/ERROR statement so a single
+       failure mode (e.g. a dead Firehose pool) cannot flood CloudWatch ingestion. Tunable via
+       LOG_RATELIMIT_MAX_PER_WINDOW / LOG_RATELIMIT_WINDOW_MS env vars. maxKeys bounds the key map
+       so a stray non-parameterized WARN+ site cannot grow it without limit. -->
+  <turboFilter class="com.ads.analytics.config.filter.RateLimitingTurboFilter">
+    <maxPerWindow>${LOG_RATELIMIT_MAX_PER_WINDOW:-60}</maxPerWindow>
+    <windowMs>${LOG_RATELIMIT_WINDOW_MS:-60000}</windowMs>
+    <maxKeys>${LOG_RATELIMIT_MAX_KEYS:-5000}</maxKeys>
+  </turboFilter>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

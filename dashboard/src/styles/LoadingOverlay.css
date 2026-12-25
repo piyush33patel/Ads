@@ -1,0 +1,82 @@
+.overlay-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(11, 28, 63, 0.85);
+  backdrop-filter: blur(4px) saturate(120%);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  color: white;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.overlay-content {
+  text-align: center;
+  z-index: 2;
+  font-family: 'Lexend', system-ui, sans-serif;
+}
+
+.overlay-content h2 {
+  font-size: 2em;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 10px rgba(0, 170, 204, 0.7);
+  margin-bottom: 25px;
+}
+
+.loading-bar-container {
+  width: 400px;
+  height: 8px;
+  background-color: rgba(0, 170, 204, 0.1);
+  border: 1px solid rgba(0, 170, 204, 0.3);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 170, 204, 0.2);
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00D1C2 0%, #005BB5 100%);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 170, 204, 0.8);
+  animation: fill 2s ease-out forwards;
+}
+
+@keyframes fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 170, 204, 0.7);
+  box-shadow: 0 0 15px 2px rgba(0, 170, 204, 0.6);
+  animation: scan 2s linear forwards;
+  z-index: 1;
+}
+
+@keyframes scan {
+  from {
+    top: -10px;
+  }
+  to {
+    top: 100%;
+  }
+}
